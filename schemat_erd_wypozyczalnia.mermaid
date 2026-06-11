@@ -1,0 +1,107 @@
+erDiagram
+    KATEGORIE        ||--o{ PRODUKTY         : "grupuje"
+    PRODUKTY         ||--o{ EGZEMPLARZE      : "ma egzemplarze"
+    PRODUKTY         ||--o{ PRODUKTY_AUTORZY : "wystepuje w"
+    AUTORZY          ||--o{ PRODUKTY_AUTORZY : "jest autorem"
+    KLIENCI          ||--o{ WYPOZYCZENIA     : "sklada"
+    EGZEMPLARZE      ||--o{ WYPOZYCZENIA     : "jest wypozyczany"
+    PRACOWNICY       ||--o{ WYPOZYCZENIA     : "obsluguje"
+    WYPOZYCZENIA     ||--o{ PLATNOSCI        : "generuje"
+    KLIENCI          ||--o{ REZERWACJE       : "rezerwuje"
+    PRODUKTY         ||--o{ REZERWACJE       : "jest rezerwowany"
+
+    KATEGORIE {
+        number kategoria_id PK
+        varchar2 nazwa UK
+        varchar2 opis
+    }
+
+    AUTORZY {
+        number autor_id PK
+        varchar2 imie
+        varchar2 nazwisko
+        varchar2 narodowosc
+        number rok_urodzenia
+    }
+
+    PRODUKTY {
+        number produkt_id PK
+        number kategoria_id FK
+        varchar2 tytul
+        varchar2 isbn UK
+        number rok_wydania
+        number stawka_dzienna
+        varchar2 opis
+    }
+
+    PRODUKTY_AUTORZY {
+        number produkt_id PK_FK
+        number autor_id PK_FK
+        varchar2 rola
+    }
+
+    EGZEMPLARZE {
+        number egzemplarz_id PK
+        number produkt_id FK
+        varchar2 sygnatura UK
+        varchar2 status
+        varchar2 stan
+        date data_zakupu
+    }
+
+    KLIENCI {
+        number klient_id PK
+        varchar2 imie
+        varchar2 nazwisko
+        varchar2 email UK
+        varchar2 telefon
+        date data_rejestracji
+        varchar2 status
+    }
+
+    PRACOWNICY {
+        number pracownik_id PK
+        varchar2 imie
+        varchar2 nazwisko
+        varchar2 stanowisko
+        varchar2 login UK
+        date data_zatrudnienia
+    }
+
+    WYPOZYCZENIA {
+        number wypozyczenie_id PK
+        number klient_id FK
+        number egzemplarz_id FK
+        number pracownik_id FK
+        date data_wypozyczenia
+        date data_planowanego_zwrotu
+        date data_zwrotu
+    }
+
+    PLATNOSCI {
+        number platnosc_id PK
+        number wypozyczenie_id FK
+        number kwota
+        varchar2 typ
+        date data_platnosci
+        char czy_zaplacona
+    }
+
+    REZERWACJE {
+        number rezerwacja_id PK
+        number klient_id FK
+        number produkt_id FK
+        date data_rezerwacji
+        varchar2 status
+    }
+
+    LOG_AUDYT {
+        number log_id PK
+        varchar2 tabela
+        number id_rekordu
+        varchar2 operacja
+        varchar2 stary_status
+        varchar2 nowy_status
+        date data_zmiany
+        varchar2 uzytkownik
+    }
